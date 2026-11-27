@@ -86,6 +86,15 @@ Cobertura: nove distribuições, espaçamento mínimo e tamanho único da Poeira
 
 Regressões da animação verificam continuidade de posição e velocidade nas trocas de padrão, inclusive com relevo, e o avanço integral do tempo após quadros lentos. As marcas interpolam também os dados de turbulência e profundidade. Logs `DEBUG:animation:playback` resumem o tempo por fase e permanecem disponíveis até a confirmação da correção.
 
+## Licença
+
+O código é distribuído sob a licença MIT, em [LICENSE](LICENSE).
+
+Ficam fora dessa licença:
+
+- A marca da Paradigma: os arquivos `src/assets/paradigma.svg`, `src/assets/paradigma-gradiente.svg` e os modelos em `src/assets/models/`. Eles estão aqui como exemplo da ferramenta e continuam com todos os direitos reservados à Paradigma Education.
+- O Three.js em `src/assets/vendor/three/`, que segue a licença MIT dos seus autores, incluída na mesma pasta.
+
 Suporte: hello@viniciusramos.com
 
 ## SVG com Gradiente

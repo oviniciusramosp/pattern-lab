@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Explore imagem, densidade e movimento. Um laboratório de padrões para encontrar sua linguagem visual.">
+  <title>Laboratório de Padrões</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-sidebar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M4 17v3h16v-3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-restart" viewBox="0 0 24 24"><path d="M5 5v14m13-14L8 12l10 7Z"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5h7l2 3h9v12H3V7Z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h13l3 3v15H3V3h2Zm3 0v6h8V3M7 21v-8h10v8"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m8 10 4 4 4-4"/></symbol>
+</svg>
+<header class="app-header">
+  <div class="header-identity"><button id="sidebar-toggle" class="icon-button" type="button" aria-controls="inspector" aria-expanded="true" aria-label="Recolher Controles" data-tip="Recolher Controles"><svg class="icon"><use href="#i-sidebar"/></svg></button><div class="identity"><h1>Laboratório de Padrões</h1></div></div>
+  <div class="project-actions"><label class="button subtle file-button"><svg class="icon"><use href="#i-folder"/></svg><span>Abrir</span><input id="project-input" class="sr-only" type="file" aria-label="Abrir" accept="application/json,.json,.materia"></label><button id="save-project" class="icon-button" type="button" aria-label="Salvar Projeto" data-tip="Salvar Projeto"><svg class="icon"><use href="#i-save"/></svg></button><button id="export-trigger" class="button primary icon-button" type="button" aria-label="Exportar" data-tip="Exportar" popovertarget="export-popover" aria-haspopup="dialog" aria-controls="export-popover" aria-expanded="false"><svg class="icon"><use href="#i-download"/></svg></button></div>
+</header>
+<main class="workspace" id="workspace">
+  <aside id="inspector" class="inspector" aria-label="Imagem e padrão">
+    <section class="control-section source-section">
+      <div class="section-title source-heading"><h2>Imagem de Origem</h2><button class="icon-button small-icon" id="change-image" type="button" aria-label="Trocar Imagem" data-tip="Trocar Imagem"><svg class="icon"><use href="#i-upload"/></svg></button></div>
+      <label class="upload compact" id="upload-zone"><span class="upload-icon"><svg class="icon"><use href="#i-upload"/></svg></span><span class="upload-copy"><strong>Adicionar Imagem</strong><span>PNG, JPG, WebP ou SVG · até 20 MB</span></span><input class="sr-only" id="image-input" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>
+      <div class="source-info"><canvas id="source-thumb" width="96" height="96" aria-label="Miniatura da imagem original"></canvas><div><span id="source-name">Paradigma Gradiente</span><small id="source-size">Exemplo incluído</small></div><button class="icon-button" id="original-toggle" type="button" aria-label="Mostrar imagem original" aria-pressed="false" data-tip="Comparar com o Original"><svg class="icon"><use href="#i-eye"/></svg></button></div>
+      <div class="study-field"><label id="study-label" for="study-trigger">Estudos</label><button id="study-trigger" class="study-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="study-popover" popovertarget="study-popover" aria-labelledby="study-label study-value"><span id="study-value">Paradigma Gradiente</span><svg class="icon"><use href="#i-chevron"/></svg></button></div>
+    </section>
+    <section class="control-section">
+      <div class="section-title"><h2>Família do Padrão</h2></div>
+      <div id="pattern-options" class="pattern-options" role="group" aria-label="Família do padrão"></div>
+      <p id="pattern-description" class="pattern-description">Densidade orgânica, sem uma grade aparente.</p>
+    </section>
+    <section class="control-section construction-section">
+      <h2>Construção</h2>
+      <div class="shape-options" id="shape-options" role="group" aria-label="Formato das marcas">
+        <button type="button" class="shape-button" aria-pressed="true" aria-label="Círculo" data-shape="circle" data-tip="Círculo"><span class="shape circle"></span></button>
+        <button type="button" class="shape-button" aria-pressed="false" aria-label="Quadrado" data-shape="square" data-tip="Quadrado"><span class="shape square"></span></button>
+        <button type="button" class="shape-button" aria-pressed="false" aria-label="Losango" data-shape="diamond" data-tip="Losango"><span class="shape diamond"></span></button>
+        <button type="button" class="shape-button" aria-pressed="false" aria-label="Traço" data-shape="dash" data-tip="Traço"><span class="shape dash"></span></button>
+        <button type="button" class="shape-button" aria-pressed="false" aria-label="Cruz" data-shape="cross" data-tip="Cruz"><span class="shape cross"></span></button>
+      </div>
+      <div class="symbol-options" id="symbol-options" hidden>
+        <span class="select-wrap"><select id="symbol-set" hidden aria-hidden="true" tabindex="-1" aria-label="Repertório"><option value="geometric">Símbolos Geométricos</option><option value="ascii">Caracteres ASCII</option><option value="bitmap">Bitmap Tonal</option><option value="tiles">Tramas Modulares</option></select><svg class="icon"><use href="#i-chevron"/></svg></span>
+        <div id="character-field" class="character-field" hidden><label for="characters">Caracteres, do Leve ao Denso</label><input id="characters" type="text" value=".:-=+*#%@" maxlength="64" spellcheck="false" autocomplete="off" aria-label="Caracteres do padrão, do leve ao denso"></div>
+        <div id="tile-library" class="tile-library" hidden><div class="section-title"><span>Módulo Final</span><button class="text-button" id="tile-auto" type="button" aria-pressed="true">Mistura Tonal</button></div><div id="tile-options" class="tile-options" role="group" aria-label="Módulo final do mosaico"></div><p class="metadata" id="tile-name">Mistura Tonal</p></div>
+        <div class="range-field" id="tile-coverage-field" hidden><div class="range-label"><label for="tile-coverage">Preenchimento</label><label class="numeric"><input data-value-for="tile-coverage" inputmode="decimal" aria-label="Valor do preenchimento da trama"></label></div><input id="tile-coverage" type="range" min="20" max="100" step="1" value="70"></div>
+        <label class="check" id="cycle-symbols-label" data-animation-only hidden><input id="cycle-symbols" type="checkbox" checked><span>Variar Símbolos na Entrada</span></label>
+      </div>
+      <div class="range-field"><div class="range-label"><label for="density">Densidade</label><label class="numeric"><input data-value-for="density" inputmode="decimal" aria-label="Valor da densidade"></label></div><input id="density" type="range" min="0" max="300" step="1" value="65"></div>
+      <div class="range-field"><div class="range-label"><label for="mark-size">Tamanho das Marcas</label><label class="numeric"><input data-value-for="mark-size" inputmode="decimal" aria-label="Valor do tamanho das marcas"></label></div><input id="mark-size" type="range" min="40" max="180" step="1" value="90"></div>
+      <div class="range-field"><div class="range-label"><label for="adaptive-size">Tamanho Adaptativo</label><label class="numeric"><input data-value-for="adaptive-size" inputmode="decimal" aria-label="Valor do tamanho adaptativo"></label></div><input id="adaptive-size" type="range" min="0" max="100" step="1" value="70"><p class="metadata">Menor nos detalhes, maior nas áreas uniformes.</p></div>
+      <div class="range-field"><div class="range-label"><label for="contrast">Contraste</label><label class="numeric"><input data-value-for="contrast" inputmode="decimal" aria-label="Valor do contraste"></label></div><input id="contrast" type="range" min="50" max="200" step="1" value="120"></div>
+      <div class="color-row"><label class="color-field"><input id="foreground" type="color" value="#e8e8e8"><span>Marcas</span></label><label class="color-field"><input id="background" type="color" value="#080808"><span>Fundo</span></label><button class="icon-button" id="reseed" type="button" aria-label="Gerar nova distribuição" data-tip="Nova Distribuição"><svg class="icon"><use href="#i-replay"/></svg></button></div>
+      <details class="advanced"><summary>Ajustes de Tom<svg class="icon"><use href="#i-chevron"/></svg></summary><div class="advanced-body">
+        <div class="range-field"><div class="range-label"><label for="exposure">Exposição</label><label class="numeric"><input data-value-for="exposure" inputmode="decimal" aria-label="Valor da exposição"></label></div><input id="exposure" type="range" min="-100" max="100" step="1" value="0"></div>
+        <div class="range-field"><div class="range-label"><label for="gamma">Meios-Tons</label><label class="numeric"><input data-value-for="gamma" inputmode="decimal" aria-label="Valor dos meios-tons"></label></div><input id="gamma" type="range" min="40" max="200" step="1" value="100"></div>
+      </div></details>
+    </section>
+  </aside>
+  <section class="studio" aria-label="Prévia e animação">
+    <div class="studio-top"><div><h2 id="active-pattern">Pontilhado</h2><span id="mark-count" class="metadata">Preparando padrão</span></div><div class="studio-actions"><button id="compare-toggle" class="button subtle" type="button" aria-pressed="false">Comparar</button><div class="segmented" id="mode-control" role="group" aria-label="Modo de visualização"><span class="seg-thumb"></span><button type="button" data-mode="static" aria-pressed="true">Estática</button><button type="button" data-mode="animated" aria-pressed="false">Animada</button></div></div></div>
+    <div class="stage" id="stage"><canvas id="artboard" width="1080" height="1080" role="img" aria-label="Imagem convertida em um padrão de marcas"></canvas><span class="stage-label" id="stage-label">Pontilhado · Círculo</span><span class="stage-dimension">1:1</span><div class="compare" id="compare" hidden><div class="compare-side"><canvas width="1080" height="1080" role="img" aria-label="Prévia em Pontilhismo"></canvas><div class="compare-foot"><span>Pontilhismo</span><button class="button subtle" type="button" data-look="0">Usar Pontilhismo</button></div></div><div class="compare-side"><canvas width="1080" height="1080" role="img" aria-label="Prévia em Bitmap"></canvas><div class="compare-foot"><span>Bitmap</span><button class="button subtle" type="button" data-look="1">Usar Bitmap</button></div></div></div><div class="stage-drop" id="stage-drop">Adicionar Imagem</div><div id="boot-status" class="boot-status" role="status">Preparando Paradigma Gradiente</div></div>
+    <div class="transport" data-animation-only hidden><button id="play" class="button primary icon-button" type="button" aria-label="Reproduzir animação" data-tip="Reproduzir"><svg class="icon"><use href="#i-play"/></svg></button><div class="timeline"><div class="timeline-label"><label for="formation">Formação</label><span><span id="formation-value">100%</span><span class="metadata" id="time-value">6,0 s</span></span></div><input id="formation" type="range" min="0" max="1000" step="1" value="1000" aria-label="Formação da imagem"></div><button class="icon-button" id="restart" type="button" aria-label="Reiniciar animação" data-tip="Reiniciar"><svg class="icon"><use href="#i-restart"/></svg></button></div>
+    <div class="motion-panel" id="motion-panel" data-animation-only hidden>
+      <div class="motion-field"><label for="animation-model">Animação</label><span class="select-wrap"><select id="animation-model" hidden aria-hidden="true" tabindex="-1"><option value="pattern">Formar Padrão</option><option value="image">Revelar Imagem</option></select><svg class="icon"><use href="#i-chevron"/></svg></span></div>
+      <div class="motion-field"><label for="motion">Movimento</label><span class="select-wrap"><select id="motion" hidden aria-hidden="true" tabindex="-1"><option value="fixed">Posições Fixas</option><option value="symbols-loop">Símbolos em Loop</option><option value="fluid">Fluido</option><option value="wave">Ondas</option><option value="vortex">Vórtice</option><option value="magnetic">Magnético</option><option value="magnetic-ring">Magnético Circular</option><option value="graph">Grafo</option></select><svg class="icon"><use href="#i-chevron"/></svg></span></div>
+      <div class="motion-field duration-field"><label for="duration">Duração</label><span class="duration-input"><input id="duration" type="number" min="0.5" max="20" step="0.1" value="6" inputmode="decimal" aria-label="Duração em segundos"><span aria-hidden="true">s</span></span></div>
+      <div class="animation-phases" role="group" aria-label="Etapas da animação"><label class="check" id="entrance-label"><input id="entrance" type="checkbox" checked><span>Entrada</span></label><label class="check" id="exit-label"><input id="exit" type="checkbox"><span>Saída</span></label><label class="check"><input id="loop" type="checkbox"><span>Looping</span></label></div>
+      <div class="range-field motion-field" id="loop-density-field" hidden><div class="range-label"><label for="loop-density">Variação de Densidade</label><label class="numeric"><input data-value-for="loop-density" inputmode="decimal" aria-label="Valor da variação de densidade"></label></div><input id="loop-density" type="range" min="0" max="100" step="1" value="50"></div>
+      <div class="range-field motion-field" id="turbulence-field"><div class="range-label"><label for="turbulence">Turbulência</label><label class="numeric"><input data-value-for="turbulence" inputmode="decimal" aria-label="Valor da turbulência"></label></div><input id="turbulence" type="range" min="0" max="100" step="1" value="60"></div>
+      <div class="motion-checks"><label class="check" id="evolve-label"><input id="evolve" type="checkbox" checked><span>Evoluir Padrões</span></label><label class="check" id="links-label" hidden><input id="links" type="checkbox" checked><span>Ligações</span></label></div>
+    </div>
+    <section class="rotation-panel" data-animation-only hidden aria-label="Rotação 3D"><div><h2>Rotação 3D</h2><p class="metadata" id="rotation-type">Relevo de partículas</p></div><div class="range-field"><div class="range-label"><label for="rotation-angle">Ângulo</label><label class="numeric"><input data-value-for="rotation-angle" inputmode="decimal" aria-label="Valor do ângulo de rotação"></label></div><input id="rotation-angle" type="range" min="0" max="360" step="1" value="0"></div><div class="range-field" id="depth-field"><div class="range-label"><label for="depth">Profundidade</label><label class="numeric"><input data-value-for="depth" inputmode="decimal" aria-label="Valor da profundidade"></label></div><input id="depth" type="range" min="0" max="100" step="1" value="55"></div><div class="rotation-actions"><button class="button subtle" id="rotate" type="button"><svg class="icon"><use href="#i-replay"/></svg><span>Girar 360°</span></button><label class="check"><input id="rotate-after" type="checkbox"><span>Após a Formação</span></label></div></section>
+    <!--
+    <section class="variations-section"><div class="section-title"><div><h2>Suas Variações</h2><p class="metadata" id="variations-hint">Uma seleção para comparar</p></div><button class="button subtle" id="save-variation" type="button"><svg class="icon"><use href="#i-plus"/></svg><span>Salvar Variação</span></button></div><div id="variations" class="variations"><p class="variation-empty">Nenhuma variação salva</p></div></section>
+    -->
+
+  </section>
+</main>
+<div id="study-popover" class="study-popover" popover="auto" role="listbox" aria-label="Estudos">
+  <button id="demo-volume" type="button" role="option" data-study="volume" aria-selected="false"><span>Volume</span><svg class="icon"><use href="#i-check"/></svg></button>
+  <button id="demo-symbol" type="button" role="option" data-study="symbol" aria-selected="false"><span>Símbolo</span><svg class="icon"><use href="#i-check"/></svg></button>
+  <button id="demo-paradigma" type="button" role="option" data-study="paradigma" aria-selected="false"><span>Paradigma</span><svg class="icon"><use href="#i-check"/></svg></button>
+  <button id="demo-paradigma-gradient" type="button" role="option" data-study="paradigma-gradient" aria-selected="true"><span>Paradigma Gradiente</span><svg class="icon"><use href="#i-check"/></svg></button>
+</div>
+<section id="export-popover" class="export-popover" popover="auto" role="dialog" aria-labelledby="export-title">
+  <div class="section-title"><h2 id="export-title">Exportar</h2><button class="icon-button small-icon" type="button" popovertarget="export-popover" popovertargetaction="hide" aria-label="Fechar Exportação"><svg class="icon"><use href="#i-close"/></svg></button></div>
+  <div class="export-options"><label for="resolution" class="metadata">Resolução</label><span class="select-wrap"><select id="resolution" hidden aria-hidden="true" tabindex="-1" aria-label="Resolução de exportação"><option value="1080">1080 × 1080</option><option value="1920">1920 × 1920</option><option value="2160">2160 × 2160</option></select><svg class="icon"><use href="#i-chevron"/></svg></span><label class="check"><input id="transparent" type="checkbox"><span>Sem Fundo</span></label></div>
+  <div class="export-actions"><button class="button primary" id="export-png" type="button"><svg class="icon"><use href="#i-download"/></svg><span>Baixar PNG</span></button><button class="button subtle" id="export-svg" type="button">Baixar SVG</button><button class="button subtle" id="export-video" data-animation-only hidden type="button">Baixar Vídeo</button></div>
+  <p class="export-caption">PNG e SVG: composição final<span data-animation-only hidden><br>Vídeo: sequência animada</span></p>
+</section>
+<div class="notification" id="notification" role="status"><span id="notification-text"></span><button class="text-button" id="notification-action" type="button" hidden>Desfazer</button><button class="icon-button" id="dismiss-notification" type="button" aria-label="Fechar mensagem"><svg class="icon"><use href="#i-close"/></svg></button></div>
+<div class="recording" id="recording" hidden><div><strong>Exportando Animação</strong><span id="recording-progress">0%</span></div><progress id="recording-bar" max="1" value="0" aria-label="Progresso da exportação"></progress><button class="button subtle" id="cancel-recording" type="button">Cancelar</button></div>
+<div id="tooltip" role="tooltip"></div>
+<noscript>Ative o JavaScript para usar o laboratório de padrões.</noscript>
+</body>
+</html>

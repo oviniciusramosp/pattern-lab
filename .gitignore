@@ -1,0 +1,12 @@
+.DS_Store
+tests/output/
+output/
+.sites-runtime/
+node_modules/
+graphify-out/cache/
+dist/__qa__/
+/dist/
+# Private hosting manifest and Python caches stay local.
+.openai/
+__pycache__/
+*.pyc

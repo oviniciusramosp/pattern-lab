@@ -1,0 +1,10 @@
+# Offline asset generation only; the browser requires no Python runtime.
+numpy==2.5.5
+scipy==1.18.1
+scikit-image==0.26.0
+trimesh==5.2.1
+svgpathtools==1.8.0
+shapely==2.2.0
+triangle==20250106
+mapbox-earcut==2.1.0
+pillow==13.0.0

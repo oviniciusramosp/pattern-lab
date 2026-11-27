@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Estudos tridimensionais do símbolo da Paradigma.">
+  <title>Paradigma em 3D · Laboratório de Padrões</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./modelo.css">
+  <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
+  <script type="module" src="./modelo.mjs"></script>
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M4 17v3h16v-3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  </svg>
+  <header class="app-header">
+    <a class="identity" href="./" aria-label="Voltar ao Laboratório de Padrões"><img src="./favicon.svg" width="32" height="32" alt=""><span><strong>Laboratório de Padrões</strong><span>Estudos em 3D</span></span></a>
+    <a class="button subtle back-link" href="./">Voltar ao Laboratório</a>
+  </header>
+  <main class="model-workspace">
+    <section class="viewer-column" aria-label="Visualização tridimensional">
+      <div class="viewer-heading"><div><h1>Paradigma em 3D</h1><p id="model-subtitle">Logo em Relevo</p></div><span class="metadata">Estudo de forma</span></div>
+      <div id="viewer" class="viewer" aria-busy="true">
+        <canvas id="model-canvas" tabindex="0" role="img" aria-label="Modelo tridimensional da Paradigma. As vistas e o zoom também estão disponíveis nos controles."></canvas>
+        <div class="viewer-message" id="viewer-message" role="status"><span id="loading-spinner" class="loading-spinner" aria-hidden="true"></span><p id="viewer-status">Carregando Modelo</p><button class="button subtle" id="retry" type="button" hidden>Tentar Novamente</button></div>
+        <div class="viewer-caption" aria-hidden="true"><span id="view-label">Vista em 3/4</span><span id="model-label">Logo em Relevo</span></div>
+      </div>
+      <p class="viewer-note" id="model-note">Contorno original do logo com espessura e relevo.</p>
+    </section>
+    <aside class="model-controls" aria-label="Modelo e vista">
+      <section class="control-section">
+        <h2>Modelo</h2>
+        <div class="model-options" role="group" aria-label="Modelo tridimensional">
+          <button class="model-option" type="button" data-model="bust" aria-pressed="false"><span>Busto Estilizado</span><svg class="icon selected-check" aria-hidden="true"><use href="#i-check"/></svg></button>
+          <button class="model-option" type="button" data-model="relief" aria-pressed="true"><span>Logo em Relevo</span><svg class="icon selected-check" aria-hidden="true"><use href="#i-check"/></svg></button>
+        </div>
+      </section>
+      <section class="control-section">
+        <h2>Vista</h2>
+        <div class="view-options" role="group" aria-label="Vista da câmera">
+          <button class="button subtle" type="button" data-view="front" aria-pressed="false">Frente</button>
+          <button class="button subtle" type="button" data-view="threequarter" aria-pressed="true">3/4</button>
+          <button class="button subtle" type="button" data-view="profile" aria-pressed="false">Perfil</button>
+          <button class="button subtle" type="button" data-view="back" aria-pressed="false">Costas</button>
+        </div>
+        <div class="zoom-control"><span>Zoom</span><div class="zoom-actions"><button class="button subtle zoom-button" type="button" id="zoom-out" aria-label="Diminuir zoom">−</button><button class="button subtle" type="button" id="reset-view">Enquadrar</button><button class="button subtle zoom-button" type="button" id="zoom-in" aria-label="Aumentar zoom">+</button></div></div>
+        <button class="button subtle" type="button" id="rotate" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-rotate"/></svg><span>Girar 360°</span></button>
+      </section>
+      <section class="control-section download-section">
+        <h2>Arquivos 3D</h2>
+        <div class="download-actions"><a class="button subtle" id="download-glb" href="./assets/models/paradigma-relief.glb" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Baixar GLB</a><a class="button subtle" id="download-obj" href="./assets/models/paradigma-relief.obj" download>Baixar OBJ</a></div>
+      </section>
+      <div class="transfer-section"><button class="button primary" id="use-view" type="button" aria-label="Usar a geometria do modelo em 3D no laboratório" disabled>Usar Modelo em 3D</button><p>Padrões sobre a geometria, com giro de 360°.</p></div>
+      <p class="local-note">Renderização no seu navegador</p>
+    </aside>
+  </main>
+  <div class="notification" id="notification" role="status" hidden></div>
+  <noscript>Ative o JavaScript para visualizar os modelos.</noscript>
+</body>
+</html>

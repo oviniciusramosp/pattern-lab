@@ -1,0 +1,411 @@
+{
+  "name": "Paradigma · Relevo Escultural",
+  "kind": "svg-contour-relief",
+  "generator": "tools/build-paradigma-relief.py",
+  "source": "paradigma.svg",
+  "source_sha256": "0c0c4169905fe80862ba3fb76a00464258d5739bd6767ec66ff599256905c921",
+  "source_view_box": "0 0 979 1412",
+  "source_paths": [
+    {
+      "path": 1,
+      "contours": 1,
+      "fill_rule": "nonzero",
+      "area_svg_px2": 6525.578605752476,
+      "bounds_svg_px": [
+        104.663,
+        505.222,
+        188.91964062500003,
+        665.296984375
+      ]
+    },
+    {
+      "path": 2,
+      "contours": 1,
+      "fill_rule": "nonzero",
+      "area_svg_px2": 5450.142912030761,
+      "bounds_svg_px": [
+        471.313,
+        435.4315,
+        578.495,
+        510.760375
+      ]
+    },
+    {
+      "path": 3,
+      "contours": 1,
+      "fill_rule": "nonzero",
+      "area_svg_px2": 5415.775971460757,
+      "bounds_svg_px": [
+        759.471703125,
+        435.548,
+        866.687015625,
+        510.44971875
+      ]
+    },
+    {
+      "path": 4,
+      "contours": 1,
+      "fill_rule": "nonzero",
+      "area_svg_px2": 7950.708586346317,
+      "bounds_svg_px": [
+        184.55209374999998,
+        329.873,
+        292.405,
+        472.32
+      ]
+    },
+    {
+      "path": 5,
+      "contours": 1,
+      "fill_rule": "nonzero",
+      "area_svg_px2": 36868.52099842225,
+      "bounds_svg_px": [
+        407.581,
+        246.517875,
+        752.819,
+        411.24057812499996
+      ]
+    },
+    {
+      "path": 6,
+      "contours": 1,
+      "fill_rule": "nonzero",
+      "area_svg_px2": 41510.046591558115,
+      "bounds_svg_px": [
+        262.05303515624996,
+        120.819,
+        793.047,
+        410.7
+      ]
+    },
+    {
+      "path": 7,
+      "contours": 1,
+      "fill_rule": "nonzero",
+      "area_svg_px2": 8043.493747471924,
+      "bounds_svg_px": [
+        139.12225,
+        207.09,
+        220.440796875,
+        386.125
+      ]
+    },
+    {
+      "path": 8,
+      "contours": 1,
+      "fill_rule": "nonzero",
+      "area_svg_px2": 2989.184172298705,
+      "bounds_svg_px": [
+        415.96143554687495,
+        142.488,
+        535.22,
+        190.225
+      ]
+    },
+    {
+      "path": 9,
+      "contours": 2,
+      "fill_rule": "evenodd",
+      "area_svg_px2": 482034.64522076456,
+      "bounds_svg_px": [
+        0.0807835078125,
+        0.06184903125000003,
+        978.2345976562501,
+        1411.84875
+      ]
+    }
+  ],
+  "coordinate_system": {
+    "up": "+Y",
+    "front": "+Z",
+    "svg_left_is": "-X",
+    "origin": "bounding-box center",
+    "units": "model units"
+  },
+  "dimensions": [
+    2.0785441771925517,
+    3.0,
+    0.3
+  ],
+  "bounds": [
+    [
+      -1.0392720885962758,
+      -1.5,
+      -0.15
+    ],
+    [
+      1.0392720885962758,
+      1.5,
+      0.15
+    ]
+  ],
+  "vertices": 22174,
+  "faces": 44316,
+  "components": [
+    {
+      "name": "paradigma_relief_01",
+      "vertices": 16710,
+      "faces": 33420,
+      "watertight": true,
+      "winding_consistent": true,
+      "volume": 0.38243473393880234,
+      "bounds": [
+        [
+          -1.0392720885962758,
+          -1.5,
+          -0.15
+        ],
+        [
+          1.0392720885962758,
+          1.5,
+          0.15
+        ]
+      ],
+      "source_bounds_svg_px": [
+        0.0807835078125,
+        0.06184903125000003,
+        978.2345976562501,
+        1411.84875
+      ]
+    },
+    {
+      "name": "paradigma_relief_02",
+      "vertices": 2066,
+      "faces": 4128,
+      "watertight": true,
+      "winding_consistent": true,
+      "volume": 0.012480043302944924,
+      "bounds": [
+        [
+          -0.48258980573472887,
+          0.6274076476691163,
+          -0.06254266905935828
+        ],
+        [
+          0.6457546302691514,
+          1.2433950884105356,
+          0.06254266905935828
+        ]
+      ],
+      "source_bounds_svg_px": [
+        262.05303515624996,
+        120.819,
+        793.047,
+        410.7
+      ]
+    },
+    {
+      "name": "paradigma_relief_03",
+      "vertices": 1184,
+      "faces": 2364,
+      "watertight": true,
+      "winding_consistent": true,
+      "volume": 0.02581269566727165,
+      "bounds": [
+        [
+          -0.17334774219690183,
+          0.6262589372129652,
+          -0.11820963140175046
+        ],
+        [
+          0.560271474194259,
+          0.9762891783463176,
+          0.11820963140175046
+        ]
+      ],
+      "source_bounds_svg_px": [
+        407.581,
+        246.517875,
+        752.819,
+        411.24057812499996
+      ]
+    },
+    {
+      "name": "paradigma_relief_04",
+      "vertices": 398,
+      "faces": 792,
+      "watertight": true,
+      "winding_consistent": true,
+      "volume": 0.0015194247137769654,
+      "bounds": [
+        [
+          -0.7438136173565035,
+          0.6796287016747957,
+          -0.044650252496686235
+        ],
+        [
+          -0.5710144219130547,
+          1.0600720955265488,
+          0.044650252496686235
+        ]
+      ],
+      "source_bounds_svg_px": [
+        139.12225,
+        207.09,
+        220.440796875,
+        386.125
+      ]
+    },
+    {
+      "name": "paradigma_relief_05",
+      "vertices": 566,
+      "faces": 1128,
+      "watertight": true,
+      "winding_consistent": true,
+      "volume": 0.001705689990942448,
+      "bounds": [
+        [
+          -0.6472767170945166,
+          0.49646720625182345,
+          -0.04982802975939752
+        ],
+        [
+          -0.4180928944312109,
+          0.7991623224246425,
+          0.04982802975939752
+        ]
+      ],
+      "source_bounds_svg_px": [
+        184.55209374999998,
+        329.873,
+        292.405,
+        472.32
+      ]
+    },
+    {
+      "name": "paradigma_relief_06",
+      "vertices": 500,
+      "faces": 996,
+      "watertight": true,
+      "winding_consistent": true,
+      "volume": 0.0012726236725313738,
+      "bounds": [
+        [
+          -0.817038372402087,
+          0.08639756137287968,
+          -0.04503514123111351
+        ],
+        [
+          -0.6379958258948538,
+          0.4265515554320934,
+          0.04503514123111351
+        ]
+      ],
+      "source_bounds_svg_px": [
+        104.663,
+        505.222,
+        188.91964062500003,
+        665.296984375
+      ]
+    },
+    {
+      "name": "paradigma_relief_07",
+      "vertices": 254,
+      "faces": 504,
+      "watertight": true,
+      "winding_consistent": true,
+      "volume": 0.0018427739039644918,
+      "bounds": [
+        [
+          -0.03791937133667947,
+          0.4147826935814848,
+          -0.06336756104227044
+        ],
+        [
+          0.18983879795881356,
+          0.5748540363917424,
+          0.06336756104227044
+        ]
+      ],
+      "source_bounds_svg_px": [
+        471.313,
+        435.4315,
+        578.495,
+        510.760375
+      ]
+    },
+    {
+      "name": "paradigma_relief_08",
+      "vertices": 236,
+      "faces": 468,
+      "watertight": true,
+      "winding_consistent": true,
+      "volume": 0.0018607988552715611,
+      "bounds": [
+        [
+          0.5744082460833486,
+          0.4154428277344228,
+          -0.061276899676884364
+        ],
+        [
+          0.8022372033284475,
+          0.5746064777837399,
+          0.061276899676884364
+        ]
+      ],
+      "source_bounds_svg_px": [
+        759.471703125,
+        435.548,
+        866.687015625,
+        510.44971875
+      ]
+    },
+    {
+      "name": "paradigma_relief_09",
+      "vertices": 260,
+      "faces": 516,
+      "watertight": true,
+      "winding_consistent": true,
+      "volume": 0.0005226239786636865,
+      "bounds": [
+        [
+          -0.15553959663090092,
+          1.0959096571056244,
+          -0.038675761968197206
+        ],
+        [
+          0.09788086867719488,
+          1.1973491873220687,
+          0.038675761968197206
+        ]
+      ],
+      "source_bounds_svg_px": [
+        415.96143554687495,
+        142.488,
+        535.22,
+        190.225
+      ]
+    }
+  ],
+  "watertight": true,
+  "winding_consistent": true,
+  "finite_normals": true,
+  "volume": 0.4294514080241694,
+  "source_area_svg_px2": 596788.0984221064,
+  "parameters": {
+    "height": 3.0,
+    "depth": 0.3,
+    "curve_flatten_tolerance_svg_px": 0.3,
+    "contour_simplify_tolerance_svg_px": 0.09999999999999999,
+    "bevel_distance_svg_px": 42,
+    "triangulation_max_area_svg_px2": 350,
+    "surface_profile": "sqrt-screened-poisson",
+    "profile_boundary": "zero on original SVG exterior and hole contours",
+    "surface_normals": "recovered finite-element gradient with exact outward SVG seam normals"
+  },
+  "files": {
+    "glb": "paradigma-relief.glb",
+    "obj": "paradigma-relief.obj",
+    "glb_bytes": 1071980,
+    "obj_bytes": 2897111
+  },
+  "notes": [
+    "Actual closed triangle meshes with smooth vertex normals and a white ceramic PBR material.",
+    "The original compound even-odd hole and all nine source paths contribute to the geometry.",
+    "Front identity and negative spaces follow the SVG contours within the recorded flattening tolerance.",
+    "Sub-tolerance holes smaller than .09 SVG px² are removed to repair an almost-collinear traced-outline micro-void.",
+    "Thickness and rounded reverse surfaces are designed relief geometry, not recovered anatomical depth.",
+    "Disconnected white details remain separate closed volumes inside one scene.",
+    "A screened Poisson cap removes nearest-boundary distance cusps in narrow strokes without moving the SVG contours."
+  ]
+}
